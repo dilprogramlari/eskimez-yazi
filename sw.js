@@ -1,5 +1,5 @@
 /* Eskimez Yazı — çevrimdışı çalışma. Bu dosya uretim/kur_yayin.py ile üretilir; elle düzenlemeyin. */
-const SURUM = "eskimez-kabuk-4";
+const SURUM = "eskimez-kabuk-5";
 const MEDYA = "eskimez-medya";   // videolar ve PDF'ler: sürümler arasında korunur
 const DOSYALAR = [
   "./",
