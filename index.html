@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eskimez Yazı · Kolay Osmanlıca</title>
+<meta name="description" content="Osmanlıcaya ilk adım: harflerin yazılışını adım adım izleyin, okunuşlarını dinleyin, okuma ve yazma pratiği yapın.">
+<link rel="stylesheet" href="stil.css?v=7">
+<link rel="icon" href="ikon.svg">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5e63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eskimez Yazı">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eskimez Yazı · Kolay Osmanlıca">
+<meta property="og:description" content="Osmanlıcaya ilk adım: harflerin kalemle yazılışını izleyin, okunuşunu dinleyin, kendiniz yazın. Ücretsiz.">
+<meta property="og:url" content="https://dilprogramlari.github.io/eskimez-yazi/">
+<meta property="og:image" content="https://dilprogramlari.github.io/eskimez-yazi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="ust">
+  <a class="logo" href="#/"><img class="logo-im" src="logo.svg" alt="" width="34" height="34"><span class="lt">Eskimez Yazı</span></a>
+  <nav id="menu">
+    <a href="#/nedir">Osmanlıca nedir?</a>
+    <a href="#/dersler">Dersler</a>
+    <a href="#/harfler">Harfler</a>
+    <a href="#/oku">Okuma pratiği</a>
+    <a href="#/yaz">Yazma pratiği</a>
+    <a href="#/indir">İndir · Paylaş</a>
+  </nav>
+</header>
+<main id="sayfa"></main>
+<footer class="alt">
+  <p class="deneme" id="deneme" hidden>Deneme sürümü · Osmanlıca yazımlar ve harflerin yazılış sırası uzman incelemesindedir.</p>
+  <svg class="imza" viewBox="4 25 102 32" width="54" height="17" role="img" aria-label="imza"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 40 C24 30 40 30 52 42 L55 38 L58 42 C70 30 86 30 102 40"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7" d="M52 42 L55 52 L58 42"/></svg>
+</footer>
+<script src="veri.js?v=7"></script>
+<script src="uygulama.js?v=7"></script>
+<script>
+if (/github\.io$/.test(location.hostname)) document.getElementById("deneme").hidden = false;
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>

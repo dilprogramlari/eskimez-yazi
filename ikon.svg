@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#fbf6ea"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#0f5e63" stroke-width="10"/>
+  <path transform="translate(138.8 282.9) scale(0.5512 -0.5512)" d="M165 204Q204 311 251 310Q286 309 314 264Q340 221 345 165Q350 110 327 18Q305 -73 240 -151Q175 -229 131 -233Q95 -238 25 -223Q-9 -216 -35.5 -208.5Q-62 -201 -79 -194Q-90 -189 -87 -177Q-84 -164 -68 -167Q-8 -176 75 -157Q116 -148 195 -79Q235 -44 259.5 -16.5Q284 11 291 33Q290 38 287.5 45.5Q285 53 282 62Q240 8 181 35Q114 65 165 204ZM260 157Q231 204 198 161Q223 133 260 157Z" fill="#0f5e63"/>
+  <g transform="translate(370 400) rotate(-162)">
+    <rect x="-17" y="0" width="34" height="236" rx="6" fill="#d8a866"/>
+    <rect x="-17" y="0" width="11" height="236" rx="4" fill="#a9733a"/>
+    <rect x="-17" y="86" width="34" height="6" fill="#a9733a" opacity=".6"/>
+    <rect x="-17" y="176" width="34" height="6" fill="#a9733a" opacity=".6"/>
+    <polygon points="-17,0 17,0 17,-16 -17,-34" fill="#22170f"/>
+  </g>
+</svg>

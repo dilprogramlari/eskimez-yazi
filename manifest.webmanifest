@@ -1,0 +1,31 @@
+{
+ "name": "Eskimez Yazı · Kolay Osmanlıca",
+ "short_name": "Eskimez Yazı",
+ "description": "Osmanlıcaya ilk adım: harflerin kalemle yazılışı, okunuşları, okuma ve yazma pratiği.",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#0f5e63",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
