@@ -30,6 +30,7 @@ function s(tag, attrs = {}, ebeveyn) {
 }
 const ar = (t, cls = "") => h("span", { class: "ar " + cls, lang: "ota" }, t);
 const bekle = ms => new Promise(r => setTimeout(r, ms));
+const BIZE_YAZIN = "https://docs.google.com/forms/d/e/1FAIpQLSeKX5NBeBaiudzAsx7XNRmrNlDMBv82fJ-GYELKQKSLqEJMTQ/viewform?usp=pp_url&entry.929041082=" + encodeURIComponent("Eskimez Yazı – Kolay Osmanlıca");
 
 /* ---------- ses ---------- */
 let calan = null;
@@ -413,7 +414,10 @@ function indirSayfa() {
       h("a", { class: "dugme kiremit", href: "https://wa.me/?text=" + encodeURIComponent(PAYLAS_METNI + link), target: "_blank", rel: "noopener" }, "WhatsApp ile gönder"),
       navigator.share ? h("button", { class: "dugme ikincil", type: "button", onclick: () => navigator.share({ title: "Eskimez Yazı", text: PAYLAS_METNI, url: link }).catch(() => {}) }, "Diğer uygulamalar") : null,
       h("button", { class: "dugme ikincil", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(link); kopyaDurum.textContent = "✓ Kopyalandı"; } catch (e) { kopyaDurum.textContent = "Bağlantıyı elle seçip kopyalayın."; } } }, "Bağlantıyı kopyala"), kopyaDurum));
-  sayfa.append(h("h1", {}, "İndir ve paylaş"), yukleKart, videoKart, kitapKart, paylasKart);
+  const yazinKart = h("div", { class: "kart" }, h("h3", {}, "✉️ Bize Yazın"),
+    h("p", {}, "Bir hata gördünüz mü, bir öneriniz mi var? Bize yazın; cevap almak isterseniz e-posta adresinizi bırakabilirsiniz. (İnternet bağlantısı gerekir.)"),
+    h("div", { class: "dugmeler" }, h("a", { class: "dugme", href: BIZE_YAZIN, target: "_blank", rel: "noopener" }, "✉️ Bize Yazın")));
+  sayfa.append(h("h1", {}, "İndir ve paylaş"), yukleKart, videoKart, kitapKart, paylasKart, yazinKart);
 }
 
 /* ---------- sayfalar ---------- */

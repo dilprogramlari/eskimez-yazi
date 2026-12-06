@@ -1,12 +1,12 @@
 /* Eskimez Yazı — çevrimdışı çalışma. Bu dosya uretim/kur_yayin.py ile üretilir; elle düzenlemeyin. */
-const SURUM = "eskimez-kabuk-5";
+const SURUM = "eskimez-kabuk-6";
 const MEDYA = "eskimez-medya";   // videolar ve PDF'ler: sürümler arasında korunur
 const DOSYALAR = [
   "./",
   "index.html",
-  "stil.css?v=4",
-  "uygulama.js?v=4",
-  "veri.js?v=4",
+  "stil.css?v=8",
+  "uygulama.js?v=8",
+  "veri.js?v=8",
   "manifest.webmanifest",
   "logo.svg",
   "ikon.svg",

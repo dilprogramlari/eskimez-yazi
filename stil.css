@@ -172,3 +172,4 @@ p { margin: 0 0 10px; }
 .hata-kart{border-left:4px solid var(--kiremit,#c0632f)}
 .deneme{font-size:.8rem;color:#8a7b66;margin:4px 0 0}
 [hidden]{display:none !important}
+.bize-yazin{font-size:.9rem;margin:0 0 6px}.bize-yazin a{color:var(--cini2);font-weight:700}
