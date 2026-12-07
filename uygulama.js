@@ -351,9 +351,11 @@ class Tuval {
 /* ---------- video, yükleme, paylaşım ---------- */
 const SITE = "https://dilprogramlari.github.io/eskimez-yazi/";
 const videoAdi = id => "videolar/" + String(VERI.harfler.findIndex(x => x.id === id) + 1).padStart(2, "0") + "-" + id + ".mp4";
-function videoAc(yer, id) {
+const TANITIM_VIDEO = "videolar/00-osmanlica-nedir.mp4";
+const kelimeVideo = no => "videolar/kelime-" + String(no).padStart(2, "0") + ".mp4";
+function videoAc(yer, src) {
   if (yer.firstChild) { yer.innerHTML = ""; return; }
-  const v = h("video", { controls: "", playsinline: "", preload: "metadata", src: videoAdi(id), class: "harf-video" });
+  const v = h("video", { controls: "", playsinline: "", preload: "metadata", src, class: "harf-video" });
   v.onerror = () => { yer.innerHTML = ""; yer.append(h("p", { class: "aciklama" }, "Video açılamadı. İnternet bağlantınızı kontrol edin ya da \"İndir ve paylaş\" sayfasından videoları önceden indirin.")); };
   yer.append(v);
   v.play && v.play().catch(() => {});
@@ -377,10 +379,10 @@ function indirSayfa() {
       h("p", { class: "aciklama" }, "Yükledikten sonra dersler, sesler ve yazma alanları internetsiz çalışır."));
   }
   const videoDurum = h("p", { class: "aciklama" });
-  const videoDugme = h("button", { class: "dugme", type: "button" }, "⬇️ Bütün videoları indir (yaklaşık 45 MB)");
+  const videoDugme = h("button", { class: "dugme", type: "button" }, "⬇️ Bütün videoları indir (yaklaşık 92 MB)");
   const videoKart = h("div", { class: "kart" }, h("h3", {}, "🎬 Videoları internetsiz izleyin"),
-    h("p", {}, "34 harf videosunu bir kez indirin; sonra internet olmadan izleyebilirsiniz. Wi-Fi'de indirmeniz önerilir."), videoDugme, videoDurum);
-  const videolar = VERI.harfler.map(x => videoAdi(x.id));
+    h("p", {}, "Tanıtım videosunu, 34 harf videosunu ve 12 kelime-cümle videosunu bir kez indirin; sonra internet olmadan izleyebilirsiniz. Wi-Fi'de indirmeniz önerilir."), videoDugme, videoDurum);
+  const videolar = [TANITIM_VIDEO, ...VERI.harfler.map(x => videoAdi(x.id)), ...VERI.dersler.filter(d => d.kelime.length).map(d => kelimeVideo(d.no))];
   if (!cevrimiciSite() || !window.caches) { videoDugme.hidden = true; videoDurum.textContent = cevrimiciSite() ? "Bu tarayıcı videoları saklayamıyor; videolar internetle izlenebilir." : "Bu kopyada videolar zaten klasörün içinde; internet gerekmez."; }
   else {
     const say = async () => { const c = await caches.open("eskimez-medya"); let n = 0; for (const u of videolar) if (await c.match(new URL(u, location.href).href)) n++; return n; };
@@ -487,8 +489,11 @@ function nedirSayfa(n = 0) {
     gorsel.append(h("div", {}, ar(k.ornek[0]), h("div", { class: "lat" }, k.ornek[1])));
   }
   const sayac = h("div", { class: "sayac" }, kartlar.map((_, i) => h("span", { class: i === n ? "aktif" : "" })));
+  const tanitimYeri = h("div", { class: "video-yeri" });
   sayfa.append(
     h("h1", {}, "Osmanlıca nedir?"),
+    h("div", { class: "dugmeler" }, h("button", { class: "dugme ikincil", type: "button", onclick: () => videoAc(tanitimYeri, TANITIM_VIDEO) }, "🎬 Tanıtım videosunu izle (3 dk)")),
+    tanitimYeri,
     h("p", { class: "aciklama" }, `${n + 1} / ${kartlar.length}`),
     h("div", { class: "nedir-kart" }, gorsel,
       h("div", {}, h("h2", { style: "margin-top:0" }, k.baslik), h("p", {}, k.metin),
@@ -518,7 +523,11 @@ function dersSayfa(no) {
   sayfa.append(h("p", { class: "aciklama", style: "margin:0" }, h("a", { href: "#/dersler" }, "Dersler"), ` › ${d.no}. ders`),
     h("h1", {}, `${d.no}. Ders · ${d.baslik}`),
     h("div", { class: "not" }, d.bilgi));
-  if (d.no === 1) sayfa.append(h("p", { style: "margin-top:10px" }, "Önce ", h("a", { href: "#/nedir" }, "Osmanlıca nedir?"), " bölümünü okuyun (6 kısa kart). Sonra ilk harfimiz elife geçin."));
+  if (d.no === 1) {
+    const yer1 = h("div", { class: "video-yeri" });
+    sayfa.append(h("p", { style: "margin-top:10px" }, "Önce tanıtım videosunu izleyin ya da ", h("a", { href: "#/nedir" }, "Osmanlıca nedir?"), " bölümünü okuyun (6 kısa kart). Sonra ilk harfimiz elife geçin."),
+      h("div", { class: "dugmeler" }, h("button", { class: "dugme ikincil", type: "button", onclick: () => videoAc(yer1, TANITIM_VIDEO) }, "🎬 Osmanlıca nedir? (tanıtım videosu, 3 dk)")), yer1);
+  }
   if (d.harfler.length) {
     sayfa.append(h("h2", {}, "1. Harfleri izleyin"),
       h("p", { class: "aciklama" }, "Bir harfe dokunun: kalemin harfi nasıl yazdığını izleyin, okunuşunu dinleyin, sonra siz yazın."),
@@ -529,6 +538,13 @@ function dersSayfa(no) {
   if (d.kelime.length) sayfa.append(h("h2", {}, `${bol++}. Kelimeleri okuyun`), okumaKartlari(d.kelime));
   if (d.cumle.length) sayfa.append(h("h2", {}, `${bol++}. Cümleleri okuyun`), okumaKartlari(d.cumle, true));
   sayfa.append(h("h2", {}, `${bol++}. Yazma pratiği`));
+  if (d.kelime.length) {
+    const kyer = h("div", { class: "video-yeri" });
+    sayfa.append(h("p", {}, d.no <= 6
+      ? "Videoda kalem bu dersin kelimelerini ve cümlelerini harf harf yazar; her harfin adını ve biçimini (başta, ortada, sonda) söyler. Her kelimeden sonra videoyu durdurup siz de yazın."
+      : "Videoda önce kelimenin okunuşunu duyarsınız: videoyu durdurup kelimeyi önce siz yazın. Sonra kalem doğru yazılışı harf harf gösterir; kendi yazınızla karşılaştırın."),
+      h("div", { class: "dugmeler" }, h("button", { class: "dugme ikincil", type: "button", onclick: () => videoAc(kyer, kelimeVideo(d.no)) }, "🎬 Kelime ve cümle yazılışı videosu")), kyer);
+  }
   if (d.yazma.length) sayfa.append(h("p", {}, "Harfler: Harf sayfasında önce kalemin yazışını izleyin, sonra üzerinden geçin, en son ezbere yazın: ",
     ...d.yazma.flatMap((x, i) => [i ? ", " : "", h("a", { href: "#/harf/" + x + "/yaz" }, HARF[x].ad + " (" + HARF[x].h + ")")]), "."));
   if (d.kelime.length) {
@@ -581,7 +597,7 @@ function harfSayfa(id, kip) {
     h("button", { class: "dugme ikincil", type: "button", onclick: () => yazici.oynat({ yavas: true }) }, "🐢 Yavaş"),
     h("button", { class: "dugme ikincil", type: "button", onclick: () => yazici.oynat({ tekAdim: true }) }, "⏭ Adım adım"),
     h("label", { class: "dugme ikincil", style: "cursor:pointer" }, isaretKutu, " Başlangıç noktaları"),
-    h("button", { class: "dugme ikincil", type: "button", onclick: () => videoAc(videoYeri, id) }, "🎬 Videoyu izle"));
+    h("button", { class: "dugme ikincil", type: "button", onclick: () => videoAc(videoYeri, videoAdi(id)) }, "🎬 Videoyu izle"));
   const videoYeri = h("div", { class: "video-yeri" });
   isaretKutu.onchange = () => yazici.isaretler(isaretKutu.checked);
   const sira = VERI.harfler.findIndex(x => x.id === id);
